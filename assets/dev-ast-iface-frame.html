@@ -1,0 +1,770 @@
+<!doctype html><html lang="en" data-theme="light" data-chrome="default"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none';"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><style>
+:root{color-scheme:light;--paper:#ffffff;--ink:#0d0d0d;--g1:#5e5e5e;--g2:#b9b9b9;--g3:#ececec;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#171717;--ink:#f2f2f2;--g1:#a3a3a3;--g2:#4d4d4d;--g3:#262626}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow:hidden;background:var(--paper);-webkit-text-size-adjust:100%}
+body{display:flow-root;margin:0;padding:14px 16px 16px;background:var(--paper);color:var(--ink);font:13px/1.5 var(--sans);overflow-wrap:break-word;transition:background-color .18s,color .18s}
+:root[data-chrome="flush"] body{padding:0}
+body>:first-child{margin-top:0}
+body>:last-child{margin-bottom:0}
+h1,h2,h3,h4,h5,h6{margin:1.2em 0 .4em;line-height:1.2;font-weight:600}
+h1{font-size:26px;font-weight:300;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:300;letter-spacing:-.01em}
+h3{font-size:15px}
+h4,h5,h6{font-size:13px}
+p,ul,ol,table,pre,blockquote,figure,dl{margin:0 0 .85em}
+p{max-width:72ch}
+ul,ol{padding-left:1.3em}
+li{margin:.2em 0}
+a{color:inherit;text-underline-offset:3px}
+img,svg,video,canvas{max-width:100%}
+svg{display:block;height:auto;overflow:visible}
+hr{margin:1.2em 0;border:0;border-top:1px solid var(--g2)}
+small{font-size:11.5px}
+code,pre,kbd,samp{font-family:var(--mono);font-size:.92em}
+code{padding:1px 4px;border-radius:4px;background:var(--g3)}
+pre{padding:10px 0;border-top:1px solid var(--g2);border-bottom:1px solid var(--g2);overflow-x:auto}
+pre code{padding:0;background:none}
+blockquote{padding-left:16px;border-left:3px solid var(--ink);font-size:16px;font-weight:300}
+table{width:100%;border-collapse:collapse}
+th{padding:0 14px 7px 0;border-bottom:1px solid var(--ink);text-align:left;vertical-align:bottom;font:600 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--g1)}
+td{padding:7px 14px 7px 0;border-bottom:1px solid var(--g2);vertical-align:top;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--g2);border-radius:8px;padding:3px 9px}
+button,select{cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--ink);padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kicker{margin:0 0 .6em;font:600 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g1)}
+.muted{color:var(--g1)}
+.mono{font-family:var(--mono)}
+.num{font-size:40px;line-height:1;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rule{padding-top:10px;border-top:1px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px 28px}
+svg text{font-family:var(--sans);font-size:12px}
+svg text:where(:not([fill],[fill]:not([fill="none"]) *)){fill:var(--ink)}
+svg .m,svg .mono{font-family:var(--mono)}
+svg .dim,svg .muted{fill:var(--g1)}
+svg .inv{fill:var(--paper)}
+svg .b{font-weight:600}
+svg .halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:1.5}
+svg .hair{fill:none;stroke:var(--g2);stroke-width:.75}
+svg .thin{fill:none;stroke:var(--ink);stroke-width:.75}
+svg .heavy{fill:none;stroke:var(--ink);stroke-width:3}
+svg .dash{stroke-dasharray:5 4}
+svg .ink{fill:var(--ink);stroke:none}
+svg .paper{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+svg .soft{fill:var(--g3);stroke:var(--ink);stroke-width:1}
+svg .hatch{fill:url(#exd-hatch);stroke:var(--ink);stroke-width:1}
+svg .cross{fill:url(#exd-cross);stroke:var(--ink);stroke-width:1}
+svg .dots{fill:url(#exd-dots);stroke:var(--ink);stroke-width:1}
+svg .none{fill:transparent;stroke:var(--ink);stroke-width:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+[data-iface-ink]{transition:none!important}
+[data-iface-ink="ink"]{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+[data-iface-ink="paper"]{color:var(--paper)!important;-webkit-text-fill-color:currentColor!important}
+svg :is(text,tspan,textPath)[data-iface-ink="ink"]{fill:var(--ink)!important}
+svg :is(text,tspan,textPath)[data-iface-ink="paper"]{fill:var(--paper)!important}
+</style><script>(function (CFG) {
+  'use strict';
+  var doc = document, root = doc.documentElement, NS = 'http://www.w3.org/2000/svg';
+  var host = window.parent;
+  var failed = false, problems = [];
+
+  function post(type, body) {
+    var message = { channelId: CFG.channelId, type: type };
+    for (var key in body) message[key] = body[key];
+    host.postMessage(message, '*');
+  }
+  function problem(message) {
+    if (problems.length > 4 || problems.indexOf(message) >= 0) return;
+    problems.push(message);
+    post('iface:error', { message: problems.join(' · ') });
+  }
+  window.addEventListener('error', function (event) {
+    if (!event.message) return;
+    failed = true;
+    /* The line in the HTML of the card, not in this document. */
+    var line = event.lineno - CFG.firstLine;
+    problem(String(event.message) + (line > 0 ? ' (line ' + line + ')' : ''));
+  });
+  window.addEventListener('unhandledrejection', function (event) {
+    failed = true;
+    problem(String((event.reason && event.reason.message) || event.reason || 'A promise failed.'));
+  });
+
+  /* ---- THE PEN ---- */
+  var ruler = doc.createElement('canvas').getContext('2d');
+  function widthOf(value, size, weight, mono) {
+    if (!ruler) return value.length * size * 0.56;
+    ruler.font = (weight || 400) + ' ' + size + 'px ' + (mono ? 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' : 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif');
+    return ruler.measureText(value).width;
+  }
+  function wrap(value, max, size, weight, mono) {
+    var lines = [];
+    String(value).split('\n').forEach(function (part) {
+      if (!max) { lines.push(part); return; }
+      var line = '';
+      part.split(/\s+/).forEach(function (word) {
+        var next = line ? line + ' ' + word : word;
+        if (line && widthOf(next, size, weight, mono) > max) { lines.push(line); line = word; } else line = next;
+      });
+      lines.push(line);
+    });
+    return lines;
+  }
+  function fit(line, max, size, weight) {
+    if (widthOf(line, size, weight) <= max) return line;
+    while (line.length > 1 && widthOf(line + '…', size, weight) > max) line = line.slice(0, -1);
+    return line + '…';
+  }
+  function make(parent, name, attrs) {
+    var node = doc.createElementNS(NS, name);
+    for (var key in attrs) if (attrs[key] !== undefined && attrs[key] !== null) node.setAttribute(key, attrs[key]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  function named(node, id) {
+    if (id !== null && id !== undefined && id !== '') node.setAttribute('data-el', String(id));
+    return node;
+  }
+  function boxesOf(svg) {
+    var top = svg.ownerSVGElement || svg;
+    if (!top.exdBoxes) top.exdBoxes = Object.create(null);
+    return top.exdBoxes;
+  }
+  function lines(parent, list, x, y, step, attrs) {
+    var node = make(parent, 'text', attrs);
+    node.setAttribute('x', x);
+    node.setAttribute('y', y);
+    if (list.length === 1) { node.textContent = list[0]; return node; }
+    list.forEach(function (line, index) {
+      make(node, 'tspan', { x: x, dy: index === 0 ? 0 : step }).textContent = line || ' ';
+    });
+    return node;
+  }
+  function defs(svg) {
+    var d = make(svg, 'defs');
+    var arrow = make(d, 'marker', { id: 'exd-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' });
+    make(arrow, 'path', { d: 'M1 1.5 9 5 1 8.5', style: 'fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:miter' });
+    var hatch = make(d, 'pattern', { id: 'exd-hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+    make(hatch, 'line', { x1: 0, y1: 0, x2: 0, y2: 6, style: 'stroke:var(--ink);stroke-width:1' });
+    var cross = make(d, 'pattern', { id: 'exd-cross', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+    make(cross, 'path', { d: 'M0 0V6M0 0H6', style: 'fill:none;stroke:var(--ink);stroke-width:1' });
+    var dots = make(d, 'pattern', { id: 'exd-dots', width: 5, height: 5, patternUnits: 'userSpaceOnUse' });
+    make(dots, 'circle', { cx: 1.2, cy: 1.2, r: 0.8, style: 'fill:var(--ink)' });
+  }
+  function badge(parent, x, y, value, invert) {
+    var label = String(value);
+    var w = Math.ceil(widthOf(label, 10.5, 600, true)) + 12;
+    var node = make(parent, 'g');
+    make(node, 'rect', { x: x, y: y, width: w, height: 18, style: 'fill:var(' + (invert ? '--ink' : '--paper') + ');stroke:var(--ink);stroke-width:1' });
+    make(node, 'text', { x: x + 6, y: y + 12.6, style: 'font:600 10.5px var(--mono);fill:var(' + (invert ? '--paper' : '--ink') + ')' }).textContent = label;
+    return { node: node, width: w };
+  }
+  function rectOf(svg, end) {
+    if (Array.isArray(end)) return { x: +end[0], y: +end[1], w: 0, h: 0 };
+    if (end && typeof end === 'object') return { x: +end.x, y: +end.y, w: +end.w || 0, h: +end.h || 0 };
+    return boxesOf(svg)[end] || null;
+  }
+  function edgePoint(rect, tx, ty) {
+    var cx = rect.x + rect.w / 2, cy = rect.y + rect.h / 2, dx = tx - cx, dy = ty - cy;
+    if (!rect.w && !rect.h || (!dx && !dy)) return [cx, cy];
+    var k = Math.min(dx ? rect.w / 2 / Math.abs(dx) : Infinity, dy ? rect.h / 2 / Math.abs(dy) : Infinity);
+    return [cx + dx * k, cy + dy * k];
+  }
+  function route(a, b, straight) {
+    var ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
+    if (a === b) return [[a.x + a.w, ay], [a.x + a.w + 22, ay], [a.x + a.w + 22, a.y - 18], [ax, a.y - 18], [ax, a.y]];
+    if (straight) return [edgePoint(a, bx, by), edgePoint(b, ax, ay)];
+    var gapX = Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w)), gapY = Math.max(b.y - (a.y + a.h), a.y - (b.y + b.h));
+    var point = !(a.w || a.h) || !(b.w || b.h), low, high, mid, start, end;
+    if (gapX >= gapY) {
+      start = bx >= ax ? a.x + a.w : a.x;
+      end = bx >= ax ? b.x : b.x + b.w;
+      low = Math.max(a.y, b.y);
+      high = Math.min(a.y + a.h, b.y + b.h);
+      if (high - low > 8 || (point && high >= low)) return [[start, (low + high) / 2], [end, (low + high) / 2]];
+      mid = (start + end) / 2;
+      return [[start, ay], [mid, ay], [mid, by], [end, by]];
+    }
+    start = by >= ay ? a.y + a.h : a.y;
+    end = by >= ay ? b.y : b.y + b.h;
+    low = Math.max(a.x, b.x);
+    high = Math.min(a.x + a.w, b.x + b.w);
+    if (high - low > 8 || (point && high >= low)) return [[(low + high) / 2, start], [(low + high) / 2, end]];
+    mid = (start + end) / 2;
+    return [[ax, start], [ax, mid], [bx, mid], [bx, end]];
+  }
+
+  var g = {
+    svg: function (w, h, options) {
+      var o = options || {}, script = doc.currentScript;
+      var svg = make(null, 'svg', { viewBox: '0 0 ' + w + ' ' + h, width: w, height: h, role: 'img', style: 'width:100%;height:auto;max-width:' + Math.round(w * 1.4) + 'px' });
+      if (o.title) svg.setAttribute('aria-label', o.title);
+      defs(svg);
+      /* The place of the svg: the element that the script gave it, else the place of the script. */
+      Promise.resolve().then(function () {
+        if (svg.parentNode) return;
+        if (script && script.parentNode && script.parentNode !== doc.head) script.parentNode.insertBefore(svg, script);
+        else if (doc.body) doc.body.appendChild(svg);
+      });
+      return svg;
+    },
+    group: function (svg, id) {
+      return named(make(svg, 'g'), id);
+    },
+    box: function (svg, id, x, y, w, h, options) {
+      var o = options || {}, fill = /^(paper|ink|soft|hatch|dots|none)$/.test(o.fill) ? o.fill : 'paper';
+      var node = named(make(svg, 'g'), id);
+      var shape = make(node, 'rect', { x: x, y: y, width: w, height: h, 'class': fill });
+      if (fill === 'ink') shape.setAttribute('style', 'stroke:var(--ink);stroke-width:1');
+      if (o.dashed) shape.setAttribute('stroke-dasharray', '5 4');
+      var max = w - 24, titles = o.title ? wrap(o.title, max, 13, 600) : [], subs = o.subtitle ? wrap(o.subtitle, max, 11.5) : [];
+      var gap = titles.length && subs.length ? 3 : 0;
+      var room = Math.max(1, Math.floor((h - 12 - titles.length * 17 - gap) / 15));
+      var cut = subs.length > room;
+      if (cut) { subs = subs.slice(0, room); subs[room - 1] = subs[room - 1] + '…'; }
+      titles = titles.map(function (line) { return fit(line, max, 13, 600); });
+      subs = subs.map(function (line) { return fit(line, max, 11.5); });
+      if (cut) make(node, 'title').textContent = [o.title, o.subtitle].filter(Boolean).join('. ');
+      var top = y + (h - titles.length * 17 - gap - subs.length * 15) / 2;
+      var color = fill === 'ink' ? 'var(--paper)' : 'var(--ink)', halo = fill === 'hatch' || fill === 'dots' ? 'halo' : undefined;
+      if (titles.length) lines(node, titles, x + 12, top + 13, 17, { 'class': halo, style: 'font-size:13px;font-weight:600;fill:' + color });
+      if (subs.length) lines(node, subs, x + 12, top + titles.length * 17 + gap + 11.5, 15, { 'class': halo, style: 'font-size:11.5px;fill:' + (fill === 'ink' ? 'var(--paper);opacity:.72' : halo ? 'var(--ink)' : 'var(--g1)') });
+      if (o.badge) {
+        var mark = badge(node, 0, y - 9, o.badge, false);
+        mark.node.setAttribute('transform', 'translate(' + (x + w - mark.width - 8) + ' 0)');
+      }
+      if (id !== null && id !== undefined) boxesOf(svg)[id] = { x: +x, y: +y, w: +w, h: +h };
+      return node;
+    },
+    join: function (svg, id, from, to, options) {
+      var o = options || {}, node = named(make(svg, 'g'), id), a = rectOf(svg, from), b = rectOf(svg, to);
+      if (!a || !b) { problem('g.join "' + id + '": no box "' + (a ? to : from) + '"'); return node; }
+      var points = route(a, b, o.route === 'straight');
+      var path = make(node, 'path', { d: 'M' + points.map(function (p) { return p[0] + ' ' + p[1]; }).join('L'), style: 'fill:none;stroke:var(--ink);stroke-width:1.25' });
+      if (o.dashed) path.setAttribute('stroke-dasharray', '5 4');
+      if (o.arrow !== false) path.setAttribute('marker-end', 'url(#exd-arrow)');
+      if (o.arrow === 'both') path.setAttribute('marker-start', 'url(#exd-arrow)');
+      if (o.label) {
+        var best = 0, size = -1;
+        for (var i = 1; i < points.length; i += 1) {
+          var length = Math.abs(points[i][0] - points[i - 1][0]) + Math.abs(points[i][1] - points[i - 1][1]);
+          if (length > size) { size = length; best = i; }
+        }
+        var p = points[best - 1], q = points[best], upright = Math.abs(q[0] - p[0]) < Math.abs(q[1] - p[1]);
+        make(node, 'text', { x: (p[0] + q[0]) / 2 + (upright ? 8 : 0), y: (p[1] + q[1]) / 2 + (upright ? 4 : -7), 'class': 'halo', 'text-anchor': upright ? 'start' : 'middle', style: 'font:11px var(--mono);fill:var(--g1)' }).textContent = String(o.label);
+      }
+      return node;
+    },
+    text: function (svg, id, x, y, value, options) {
+      var o = options || {}, size = +o.size || 12;
+      return named(lines(svg, wrap(value, o.width, size, o.weight, o.mono), x, y, Math.round(size * 1.4 * 10) / 10, {
+        'text-anchor': o.anchor === 'middle' || o.anchor === 'end' ? o.anchor : undefined,
+        style: 'font-size:' + size + 'px;font-weight:' + (+o.weight || 400) + ';font-family:var(' + (o.mono ? '--mono' : '--sans') + ');fill:var(' + (o.muted ? '--g1' : '--ink') + ')'
+      }), id);
+    },
+    line: function (svg, id, x1, y1, x2, y2, options) {
+      var o = options || {}, node = named(make(svg, 'line', { x1: x1, y1: y1, x2: x2, y2: y2, style: 'stroke:var(--ink);stroke-width:1.25' }), id);
+      if (o.dashed) node.setAttribute('stroke-dasharray', '5 4');
+      if (o.arrow) node.setAttribute('marker-end', 'url(#exd-arrow)');
+      return node;
+    },
+    badge: function (svg, id, x, y, value, options) {
+      return named(badge(svg, +x, +y, value, options && options.invert).node, id);
+    }
+  };
+  window.g = Object.freeze(g);
+
+  /* ---- THE CONTRAST CHECK ---- */
+
+  function contrastCheck(doc) {
+    var LOST = 1.5, WEAK = 3, MARK = 'data-iface-ink';
+    var pixel = null, colors = Object.create(null), styles, hiddenPaint;
+
+    /* [red, green, blue, alpha], or null: not one colour. */
+    function colorOf(value) {
+      if (value in colors) return colors[value];
+      var rgb = /^rgba?\(([^)]+)\)$/.exec(value), srgb = /^color\(srgb ([^)]+)\)$/.exec(value), out = null;
+      if (rgb || srgb) {
+        out = (rgb || srgb)[1].split(/[\s,\/]+/).map(parseFloat);
+        if (srgb) out = out.map(function (part, index) { return index < 3 ? part * 255 : part; });
+        if (out.length === 3) out.push(1);
+      } else if (/^[a-z-]+\(/.test(value) && !/^url\(/.test(value)) {
+        /* Another colour space, for example oklch: the canvas converts it. */
+        pixel = pixel || doc.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        if (pixel) {
+          pixel.clearRect(0, 0, 1, 1);
+          pixel.fillStyle = value;
+          pixel.fillRect(0, 0, 1, 1);
+          out = Array.prototype.slice.call(pixel.getImageData(0, 0, 1, 1).data);
+          out[3] /= 255;
+        }
+      }
+      return (colors[value] = out && out.length === 4 && !out.some(isNaN) ? out : null);
+    }
+    function over(top, base) {
+      return [0, 1, 2].map(function (i) { return top[i] * top[3] + base[i] * (1 - top[3]); }).concat(1);
+    }
+    function light(color) {
+      var part = color.slice(0, 3).map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * part[0] + 0.7152 * part[1] + 0.0722 * part[2];
+    }
+    function ratio(a, b) {
+      var x = light(a), y = light(b);
+      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    }
+    function styleOf(element) {
+      if (!styles.has(element)) styles.set(element, getComputedStyle(element));
+      return styles.get(element);
+    }
+    /* True when the element paints something that has no element or no single colour. */
+    function hides(element) {
+      if (!hiddenPaint.has(element)) {
+        var s = styleOf(element);
+        hiddenPaint.set(element, s.mixBlendMode !== 'normal' || /inset/.test(s.boxShadow) || !/^(none)?$/.test(s.maskImage || s.webkitMaskImage || '') ||
+          ['::before', '::after'].some(function (name) {
+            var p = getComputedStyle(element, name), color = p.content !== 'none' && p.content !== 'normal' ? colorOf(p.backgroundColor) : null;
+            return p.content !== 'none' && p.content !== 'normal' && (p.backgroundImage !== 'none' || !color || color[3] > 0);
+          }));
+      }
+      return hiddenPaint.get(element);
+    }
+    /* The opacity of a layer against the text: the groups that hold both do not count. */
+    function opacityOf(layer, element) {
+      var value = 1;
+      for (var node = layer; node && !node.contains(element); node = node.parentElement) value *= +styleOf(node).opacity;
+      return value;
+    }
+    /* The paint of one SVG shape at a point: a colour value, 'none', or a pattern. A thin line under a text is no background. */
+    function shapePaint(shape, s, x, y) {
+      var matrix = shape.getScreenCTM();
+      if (!matrix) return null;
+      var point = new DOMPoint(x, y).matrixTransform(matrix.inverse());
+      if (s.stroke !== 'none' && parseFloat(s.strokeWidth) * Math.hypot(matrix.a, matrix.b) >= 6 && shape.isPointInStroke(point)) return [s.stroke, +s.strokeOpacity];
+      return shape.isPointInFill(point) ? [s.fill, +s.fillOpacity] : null;
+    }
+    /* The colour under the text at a point. Null: not one colour. Undefined: the text is not here (cut or covered). */
+    function under(x, y, element) {
+      var stack = doc.elementsFromPoint(x, y), at = stack.indexOf(element), layers = [];
+      if (at < 0) return undefined;
+      for (var i = at; i < stack.length; i += 1) {
+        var node = stack[i], name = node.nodeName.toLowerCase(), s = styleOf(node), paint = null, color;
+        if (hides(node)) return null;
+        if (/^(img|canvas|video|iframe|object|embed|image|use)$/.test(name)) return null;
+        if (/^(rect|circle|ellipse|path|polygon|polyline|line)$/.test(name)) paint = shapePaint(node, s, x, y);
+        else if (!(node instanceof SVGElement) || name === 'svg') {
+          if (s.backgroundImage !== 'none') return null;
+          paint = [s.backgroundColor, 1];
+        }
+        if (!paint || paint[0] === 'none') continue;
+        color = colorOf(paint[0]);
+        if (!color) return null;
+        color = color.slice();
+        color[3] *= paint[1] * opacityOf(node, element);
+        if (color[3] > 0) layers.push(color);
+        if (color[3] > 0.99) break;
+      }
+      return layers.reduceRight(function (base, layer) { return over(layer, base); }, [255, 255, 255, 1]);
+    }
+    /* One text node. Null: it has no letter and no digit, it is not visible, or it has no single colour. */
+    function measure(node) {
+      var element = node.parentElement, text = node.nodeValue.replace(/\s+/g, ' ').trim();
+      if (!element || !/[\p{L}\p{N}]/u.test(text) || element.closest('script,style,title,desc,defs,option,noscript')) return null;
+      var s = styleOf(element), svg = element instanceof SVGElement, shown = 1;
+      if (s.visibility !== 'visible' || s.textShadow !== 'none') return null;
+      for (var up = element; up; up = up.parentElement) {
+        shown *= +styleOf(up).opacity;
+        if (styleOf(up).mixBlendMode !== 'normal') return null;
+      }
+      var color = colorOf(svg ? s.fill : s.webkitTextFillColor || s.color);
+      if (shown < 0.05 || !color || !color[3]) return null;
+      color = color.slice();
+      if (svg) color[3] *= +s.fillOpacity;
+      var halo = svg && /^stroke/.test(s.paintOrder) && parseFloat(s.strokeWidth) >= 2 ? colorOf(s.stroke) : null;
+      var range = doc.createRange(), found = [];
+      range.selectNodeContents(node);
+      Array.prototype.slice.call(range.getClientRects(), 0, 12).forEach(function (line) {
+        if (line.width < 1 || line.height < 1) return;
+        [0.1, 0.3, 0.5, 0.7, 0.9].forEach(function (part) {
+          var base = under(line.left + line.width * part, line.top + line.height / 2, element);
+          if (base && halo) base = over(halo, base);
+          if (base) found.push({ base: base, color: over(color, base), ratio: ratio(over(color, base), base) });
+        });
+      });
+      if (!found.length) return null;
+      found.sort(function (a, b) { return a.ratio - b.ratio; });
+      /* One bad point can be a small mark under the text. Two bad points are a part of the text. */
+      var low = found[Math.min(1, found.length - 1)];
+      return { element: element, text: text, ratio: low.ratio, color: low.color, base: low.base, lost: found[found.length - 1].ratio < LOST };
+    }
+    function measureAll() {
+      styles = new Map();
+      hiddenPaint = new Map();
+      var walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT), node, out = [], one;
+      while ((node = walk.nextNode())) if ((one = measure(node)) && one.ratio < WEAK) out.push(one);
+      return out;
+    }
+    function tokenOf(name) {
+      var probe = doc.createElement('i');
+      probe.style.color = 'var(--' + name + ')';
+      doc.documentElement.appendChild(probe);
+      var color = colorOf(getComputedStyle(probe).color);
+      probe.remove();
+      return color || (name === 'ink' ? [0, 0, 0, 1] : [255, 255, 255, 1]);
+    }
+    function hex(color) {
+      return '#' + color.slice(0, 3).map(function (v) { return Math.round(v).toString(16).padStart(2, '0'); }).join('');
+    }
+
+    /* Measures the card with no repair, repairs each lost text, and gives the texts that it found. */
+    return function run() {
+      /* A text or a box with no pointer events is not in the stack of a point. */
+      var reach = doc.createElement('style');
+      reach.textContent = '*{pointer-events:auto!important}svg *{pointer-events:visiblePainted!important}';
+      doc.head.appendChild(reach);
+      try {
+        doc.querySelectorAll('[' + MARK + ']').forEach(function (element) { element.setAttribute(MARK, 'off'); });
+        var found = measureAll(), ink = tokenOf('ink'), paper = tokenOf('paper');
+        /* A repair reaches a child that has the colour of its parent, so measure again. */
+        for (var pass = 0, lost = found; pass < 3 && (lost = lost.filter(function (one) { return one.lost; })).length; pass += 1) {
+          lost.forEach(function (one) { one.element.setAttribute(MARK, ratio(ink, one.base) >= ratio(paper, one.base) ? 'ink' : 'paper'); });
+          if (pass < 2) lost = measureAll();
+        }
+        return found.map(function (one) {
+          var named = one.element.closest('[data-el]');
+          return { elementId: named ? named.getAttribute('data-el') : '', text: one.text.slice(0, 80), ratio: Math.round(one.ratio * 100) / 100, color: hex(one.color), background: hex(one.base), repaired: one.lost };
+        });
+      } finally { reach.remove(); }
+    };
+  }
+
+  var contrast = contrastCheck(doc), observer = null, told = '[]';
+  function readable() {
+    if (!doc.body) return;
+    var texts, key;
+    /* The card works with no check, so a failure here is not a failure of the card. */
+    try { texts = contrast().slice(0, 100); } catch (error) { return; }
+    key = JSON.stringify(texts);
+    /* The marks of the repair are no change of the card. */
+    if (observer) observer.takeRecords();
+    if (key === told) return;
+    told = key;
+    post('iface:contrast', { texts: texts });
+  }
+  /* A colour that still moves gives a wrong measure. */
+  function recolors() {
+    return !!doc.getAnimations && doc.getAnimations().some(function (one) { return one.playState === 'running' && /color|fill|stroke/.test(one.transitionProperty || ''); });
+  }
+
+  /* ---- THE BRIDGE ---- */
+  var state = { highlight: false, threads: [], active: null, draft: null }, synced = false;
+
+  /* Local checker only. The file runs as its own host. Keep every effect in this frame. */
+  ['RTCPeerConnection', 'webkitRTCPeerConnection', 'mozRTCPeerConnection'].forEach(function (key) {
+    Object.defineProperty(window, key, { value: undefined, writable: false, configurable: false });
+  });
+  var sample = {}, viewer = new Map();
+  function initial(fn, value) {
+    fn(value);
+    return function () {};
+  }
+  /* ---- THE ACTION HOOK. The host checks each value again, and adds the card and its revision. ---- */
+  window.iface = Object.freeze({
+    cardId: CFG.cardId || '',
+    cardRev: CFG.cardRev,
+    version: 2,
+    capabilities: Object.freeze(['actions', 'viewer-state', 'live.sessions', 'connect.tools']),
+    data: sample,
+    onData: function (fn) { return initial(fn, sample); },
+    onActions: function (fn) { return initial(fn, []); },
+    state: Object.freeze({
+      load: async function (key) { return structuredClone(viewer.get(key || 'default') ?? null); },
+      save: async function (key, value) { viewer.set(key || 'default', structuredClone(value)); },
+      clear: async function (key) { viewer.delete(key || 'default'); }
+    }),
+    onLive: function (topic, fn) {
+      if (topic !== 'sessions') throw new Error('Use the sessions topic for iface.onLive.');
+      return initial(fn, []);
+    },
+    openSession: function () { return false; },
+    use: async function () { return { ok: false, code: 'offline' }; },
+    act: function (name, payload, options) {
+      if (state.highlight) return false;
+      if (typeof name !== 'string' || !name.trim()) { problem('iface.act requires an action name.'); return false; }
+      if (!/^[a-z0-9][a-z0-9._:-]{0,79}$/i.test(name.trim())) { problem('iface.act: the name "' + name.trim().slice(0, 40) + '" is not valid. Use 1 to 80 letters, digits, and . _ : -'); return false; }
+      var text = '{}';
+      if (payload !== undefined) {
+        try { text = JSON.stringify(payload); }
+        catch (err) { problem('iface.act payload must be JSON.'); return false; }
+        if (text === undefined) text = '{}';
+      }
+      if (text.length > 16384 || new TextEncoder().encode(text).length > 16384) { problem('iface.act payload must be at most 16384 bytes of JSON.'); return false; }
+      var summary = options && typeof options === 'object' && typeof options.summary === 'string' ? options.summary.replace(/\s+/g, ' ').trim().slice(0, 400) : undefined;
+      post('iface:act', { name: name.trim(), payload: text, summary: summary || undefined });
+      return true;
+    }
+  });
+  var overlay = doc.createElement('div'), shade = overlay.attachShadow({ mode: 'closed' });
+  overlay.setAttribute('aria-live', 'off');
+  overlay.style.cssText = 'all:initial;position:absolute;left:0;top:0;width:0;height:0;z-index:2147483647';
+  shade.innerHTML = '<style>' +
+    '*{box-sizing:border-box}' +
+    '.box{position:absolute;display:none;pointer-events:none;border:1.5px dashed var(--ink);box-shadow:0 0 0 1px var(--paper)}' +
+    '.box.solid{border-style:solid}' +
+    '.tip{position:absolute;display:none;pointer-events:none;max-width:300px;padding:4px 7px;background:var(--ink);color:var(--paper);font:10.5px/1.35 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.tip b{font-weight:600}.tip span{opacity:.7}' +
+    '.pin{position:absolute;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin:0;padding:0 5px;border:1.5px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--paper);font:600 10.5px/1 var(--mono);cursor:pointer;box-shadow:0 0 0 1.5px var(--paper)}' +
+    '.pin.change{border-style:dashed;background:var(--paper);color:var(--ink)}' +
+    '.pin.quiet{border-width:1px;border-color:var(--g1);background:var(--paper);color:var(--g1)}' +
+    '.pin.on{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink)}' +
+    '.pin:focus-visible{outline:2px solid var(--ink);outline-offset:3px}' +
+    '</style><div class="box solid"></div><div class="box"></div><div class="tip"></div>';
+  var marks = shade.querySelectorAll('div'), ring = marks[0], reticle = marks[1], tip = marks[2], pins = {};
+  var hovered = null;
+
+  function anchorOf(thread) {
+    if (!doc.body) return null;
+    if (thread.elementId) {
+      /* The id is data: compare it, and never put it into a selector. */
+      var marked = doc.body.querySelectorAll('[data-el]');
+      for (var i = 0; i < marked.length; i += 1) if (marked[i].getAttribute('data-el') === thread.elementId) return marked[i];
+    }
+    if (!thread.selector) return null;
+    try {
+      var found = doc.querySelector(thread.selector);
+      return found && (!thread.tagName || found.tagName.toLowerCase() === thread.tagName.toLowerCase()) ? found : null;
+    } catch (error) { return null; }
+  }
+  function textOf(element) {
+    /* A box of the pen with cut text keeps its full text in its title. */
+    var value = element.nodeName === 'g' && element.querySelector(':scope > title') ? element.querySelector(':scope > title').textContent : '';
+    if (value) return value.slice(0, 280);
+    if (element instanceof HTMLElement) value = element.innerText || '';
+    else {
+      var walk = doc.createTreeWalker(element, NodeFilter.SHOW_TEXT), node;
+      while ((node = walk.nextNode())) if (node.parentNode.nodeName !== 'title') value += ' ' + node.nodeValue;
+    }
+    value = value.replace(/\s+/g, ' ').trim();
+    return (value || element.getAttribute('aria-label') || element.getAttribute('alt') || '').slice(0, 280);
+  }
+  function meaningful(element) {
+    var name = element.nodeName.toLowerCase();
+    if (name === 'g') return !!element.id;
+    if (/^(rect|path|circle|ellipse|polygon|polyline|line|text|image|section|article|figure|table|tr|li|p|h[1-6]|button|blockquote|pre|img|dt|dd)$/.test(name)) return !element.closest('defs');
+    if (name !== 'div') return false;
+    return Array.prototype.some.call(element.childNodes, function (child) { return child.nodeType === 3 && child.nodeValue.trim() !== ''; });
+  }
+  function candidate(start) {
+    if (!start || !start.closest || !doc.body || !doc.body.contains(start)) return null;
+    var exact = start.closest('[data-el]');
+    if (exact && exact !== doc.body) return exact;
+    for (var node = start; node && node !== doc.body; node = node.parentElement) if (meaningful(node)) return node;
+    return null;
+  }
+  /* A thin line is hard to hit. When the pointer is on empty paper, look a few pixels around it. */
+  function pick(x, y) {
+    var hit = doc.elementFromPoint(x, y), found = hit && hit.nodeName.toLowerCase() !== 'svg' ? candidate(hit) : null;
+    if (found) return found;
+    var near = hit && hit.nodeName.toLowerCase() === 'svg' ? [[0, -1], [0, 1], [-1, 0], [1, 0]] : [];
+    for (var step = 1; step <= 6; step += 1) for (var i = 0; i < near.length; i += 1) {
+      var other = doc.elementFromPoint(x + near[i][0] * step, y + near[i][1] * step);
+      if (other && other !== hit && (found = candidate(other))) return found;
+    }
+    return hit ? candidate(hit) : null;
+  }
+  /* The id of an element that has one is enough. Only an element with no id, or with an id that the backend refuses, needs a selector. */
+  function idOf(element) {
+    var id = element.getAttribute('data-el');
+    return id && id.trim() && id.length <= 2000 && !/\p{Cc}/u.test(id) ? id : undefined;
+  }
+  function selectorOf(element) {
+    if (element.id) return '#' + CSS.escape(element.id);
+    var parts = [];
+    for (var node = element; node && node !== doc.body; node = node.parentElement) {
+      if (node !== element && node.id) return '#' + CSS.escape(node.id) + ' > ' + parts.join(' > ');
+      var place = 1;
+      for (var before = node.previousElementSibling; before; before = before.previousElementSibling) if (before.nodeName === node.nodeName) place += 1;
+      parts.unshift(node.nodeName.toLowerCase() + ':nth-of-type(' + place + ')');
+    }
+    return 'body > ' + parts.join(' > ');
+  }
+  function rectIn(element) {
+    var box = element.getBoundingClientRect();
+    return { x: Math.round(box.left + window.scrollX), y: Math.round(box.top + window.scrollY), width: Math.round(box.width), height: Math.round(box.height) };
+  }
+  function place(node, box, pad) {
+    var left = Math.max(1, box.x - pad), top = Math.max(1, box.y - pad);
+    node.style.display = 'block';
+    node.style.left = left + 'px';
+    node.style.top = top + 'px';
+    node.style.width = Math.max(8, Math.min(root.clientWidth - 1, box.x + box.width + pad) - left) + 'px';
+    node.style.height = Math.max(8, Math.min(Math.max(root.clientHeight, box.y + box.height) - 1, box.y + box.height + pad) - top) + 'px';
+  }
+  function drawHover() {
+    if (!state.highlight || !hovered || !hovered.isConnected) { reticle.style.display = 'none'; tip.style.display = 'none'; return; }
+    var box = rectIn(hovered), label = hovered.getAttribute('data-el') || hovered.id, snippet = textOf(hovered);
+    place(reticle, box, 3);
+    tip.textContent = '';
+    var strong = doc.createElement('b'), rest = doc.createElement('span');
+    strong.textContent = label ? '#' + label : hovered.nodeName.toLowerCase();
+    rest.textContent = snippet && snippet !== label ? '  ' + snippet.slice(0, 56) : '';
+    tip.appendChild(strong);
+    tip.appendChild(rest);
+    tip.style.display = 'block';
+    tip.style.left = Math.max(1, Math.min(box.x - 3, root.clientWidth - tip.offsetWidth - 2)) + 'px';
+    tip.style.top = (box.y - 3 >= tip.offsetHeight + 3 ? box.y - 3 - tip.offsetHeight - 2 : Math.min(box.y + box.height + 6, root.clientHeight - tip.offsetHeight - 1)) + 'px';
+  }
+  function drawPins() {
+    var live = {}, used = {}, lit = null;
+    state.threads.forEach(function (thread) {
+      if (!thread.pin) return;
+      var anchor = anchorOf(thread), box = anchor ? rectIn(anchor) : null;
+      if (!box || (!box.width && !box.height)) return;
+      var pin = pins[thread.threadId], on = thread.threadId === state.active;
+      if (!pin) {
+        pin = pins[thread.threadId] = doc.createElement('button');
+        pin.type = 'button';
+        pin.addEventListener('click', function () { post('iface:thread', { threadId: thread.threadId }); });
+        shade.appendChild(pin);
+      }
+      live[thread.threadId] = true;
+      if (on) lit = box;
+      var quiet = thread.status === 'answered' || thread.status === 'resolved' || thread.status === 'dismissed';
+      pin.className = 'pin' + (thread.kind === 'change' ? ' change' : '') + (quiet ? ' quiet' : '') + (on ? ' on' : '');
+      pin.textContent = (thread.kind === 'change' ? 'Δ' : '') + thread.seq;
+      pin.setAttribute('aria-label', 'Open thread ' + thread.seq + ': ' + thread.kind + ', ' + thread.status);
+      var slot = Math.round(box.x + box.width) + ':' + Math.round(box.y), index = used[slot] || 0;
+      used[slot] = index + 1;
+      var w = pin.offsetWidth;
+      pin.style.left = Math.max(2, Math.min(root.clientWidth - w - 2, box.x + box.width - w / 2) - index * (w + 3)) + 'px';
+      pin.style.top = Math.max(2, box.y - 10) + 'px';
+    });
+    for (var id in pins) if (!live[id]) { pins[id].remove(); delete pins[id]; }
+    if (lit) place(ring, lit, 3); else ring.style.display = 'none';
+  }
+
+  var sent = 0, grows = 0, wide = 0;
+  function measure() {
+    if (!doc.body) return;
+    var height = Math.ceil(Math.max(doc.body.offsetHeight, doc.body.scrollHeight));
+    if (Math.abs(height - sent) < 1) return;
+    /* A page with a height of 100vh grows with its own frame. After some steps with no new content, it stops. */
+    grows = height > sent && wide === root.clientWidth ? grows + 1 : 0;
+    wide = root.clientWidth;
+    if (grows > 8) return;
+    sent = height;
+    post('iface:resize', { height: height });
+  }
+  var queued = false;
+  function redraw() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; measure(); drawPins(); drawHover(); });
+  }
+  /* THE CHECKS: after the content is still. First the contrast of each text. Then the anchors: a page with a failed script has no complete content, so it gives no answer. */
+  var timer = 0, since = 0, answer = null;
+  function check(wait) {
+    if (!synced) return;
+    var now = Date.now();
+    if (!since) since = now;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      since = 0;
+      if (recolors()) { check(150); return; }
+      readable();
+      if (failed || !doc.body) return;
+      var missing = state.threads.filter(function (thread) { return !anchorOf(thread); }).map(function (thread) { return thread.threadId; });
+      var draftTargetFound = state.draft ? !!anchorOf(state.draft) : null;
+      var key = draftTargetFound + ' ' + missing.join(' ');
+      if (key === answer) return;
+      answer = key;
+      post('iface:anchors', { cardRev: CFG.cardRev, missingThreadIds: missing, draftTargetFound: draftTargetFound });
+    }, Math.max(0, Math.min(wait, since + 3000 - now)));
+  }
+
+  window.addEventListener('message', function (event) {
+    var data = event.data;
+    if (event.source !== host || !data || data.channelId !== CFG.channelId || data.type !== 'iface:sync') return;
+    root.setAttribute('data-theme', data.theme === 'dark' ? 'dark' : 'light');
+    state = { highlight: data.highlightMode === true, threads: Array.isArray(data.threads) ? data.threads : [], active: data.activeThreadId || null, draft: data.draft || null };
+    root.style.cursor = state.highlight ? 'crosshair' : '';
+    if (!state.highlight) hovered = null;
+    var first = !synced;
+    synced = true;
+    redraw();
+    if (first) requestAnimationFrame(readable);
+    check(first ? 900 : 350);
+  });
+
+  function inOverlay(event) { return event.composedPath().indexOf(overlay) >= 0; }
+  window.addEventListener('pointermove', function (event) {
+    if (!state.highlight) return;
+    var next = inOverlay(event) ? null : pick(event.clientX, event.clientY);
+    if (next !== hovered) { hovered = next; redraw(); }
+  }, true);
+  root.addEventListener('pointerleave', function () { if (hovered) { hovered = null; redraw(); } });
+  ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'dblclick', 'auxclick', 'submit'].forEach(function (name) {
+    window.addEventListener(name, function (event) {
+      if (!state.highlight || inOverlay(event)) return;
+      if (name !== 'touchstart') event.preventDefault();
+      event.stopImmediatePropagation();
+    }, { capture: true, passive: name === 'touchstart' });
+  });
+  window.addEventListener('click', function (event) {
+    if (inOverlay(event)) return;
+    if (state.highlight) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      var element = event.clientX || event.clientY ? pick(event.clientX, event.clientY) : candidate(event.target);
+      if (!element) return;
+      post('iface:select', { target: {
+        scope: 'element',
+        elementId: idOf(element),
+        selector: idOf(element) ? undefined : selectorOf(element),
+        tagName: element.nodeName.toLowerCase(),
+        textSnippet: textOf(element) || undefined,
+        rect: rectIn(element)
+      } });
+      return;
+    }
+    /* The frame opens no page. A link goes to the host, and the person decides there. */
+    var link = event.target.closest ? event.target.closest('a') : null, href = link && (link.getAttribute('href') || link.getAttribute('xlink:href'));
+    if (!href) return;
+    event.preventDefault();
+    if (href.charAt(0) === '#') {
+      var goal = doc.getElementById(href.slice(1));
+      if (goal) goal.scrollIntoView({ block: 'nearest' });
+    } else post('iface:link', { href: href });
+  }, true);
+  window.addEventListener('keydown', function (event) {
+    if (event.metaKey || event.ctrlKey || event.altKey || (event.target.closest && event.target.closest('input, textarea, select, [contenteditable]'))) return;
+    var key = event.key === 'Escape' ? 'Escape' : event.key.toLowerCase();
+    if (key === 'h' || key === 't' || key === 'Escape') post('iface:key', { key: key });
+  });
+  /* A state with no change of the DOM, such as :hover or :checked, can give a text another background. */
+  ['pointerover', 'pointerout', 'focusin', 'focusout', 'change'].forEach(function (name) {
+    window.addEventListener(name, function (event) { if (!inOverlay(event)) check(350); }, { capture: true, passive: true });
+  });
+  window.addEventListener('resize', redraw);
+  window.addEventListener('scroll', redraw, true);
+
+  function start() {
+    var shared = make(null, 'svg', { width: 0, height: 0, 'aria-hidden': 'true', style: 'position:absolute;width:0;height:0' });
+    defs(shared);
+    root.appendChild(shared);
+    root.appendChild(overlay);
+    new ResizeObserver(redraw).observe(doc.body);
+    observer = new MutationObserver(function () { grows = 0; redraw(); check(350); });
+    observer.observe(doc.body, { childList: true, subtree: true, attributes: true, characterData: true });
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(redraw);
+    window.addEventListener('load', redraw);
+    redraw();
+    post('iface:ready', {});
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
+})({"channelId":"check-card","cardId":"check","cardRev":1,"firstLine":768});</script></head><body>
+<!--IFACE-CARD-HTML-->
+</body></html>

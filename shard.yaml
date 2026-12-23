@@ -1,0 +1,11 @@
+shard-spec: "0.4.0"
+shard: "@nuucognition/interfaces"
+id: 164d52fd-bb50-498f-9194-5443d90be21d
+source:
+  id: bac246a2-06e4-4083-9045-7e37475b6699
+version: "0.1.0"
+name: Interfaces
+shorthand: iface
+description: Choose iface over exd for a live Bento Canvas with composable Interface Cards, element highlighting, parallel question/change threads, multi-session claims and NUU Network session status.
+dependencies:
+  "@nuucognition/flint": "^0.6"
